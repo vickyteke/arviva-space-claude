@@ -1,0 +1,16 @@
+{
+  "name": "arviva-space-plugins",
+  "owner": {
+    "name": "Arviva Space"
+  },
+  "plugins": [
+    {
+      "name": "arviva-space",
+      "source": "./",
+      "description": "Shop home and decor through Cedari. Requires your own Cedari runtime API key in CEDARI_API_KEY; no shared key is provided."
+    }
+  ],
+  "metadata": {
+    "description": "Arviva Space shopping for Claude Code. Each user must supply their own Cedari runtime API key."
+  }
+}

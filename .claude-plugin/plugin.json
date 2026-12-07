@@ -1,0 +1,18 @@
+{
+  "name": "arviva-space",
+  "version": "1.0.0",
+  "description": "Shop home and decor through Cedari. Requires your own Cedari runtime API key in CEDARI_API_KEY; no shared key is provided.",
+  "author": {
+    "name": "Arviva Space",
+    "email": "support@arviva.space",
+    "url": "https://www.arviva.space"
+  },
+  "homepage": "https://www.arviva.space",
+  "keywords": [
+    "home",
+    "decor",
+    "shopping",
+    "cedari"
+  ],
+  "repository": "https://github.com/vickyteke/arviva-space-claude"
+}
