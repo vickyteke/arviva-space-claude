@@ -13,20 +13,17 @@ claude plugin marketplace add vickyteke/arviva-space-claude
 claude plugin install arviva-space@arviva-space-plugins
 ```
 
-The marketplace description states the personal API-key requirement before installation. On a new Claude Code session, the plugin also displays a setup reminder. This is a session-start notice, not an installer prompt. It never reads or saves your key.
+The install description states the personal API-key requirement. When you enable the plugin, Claude prompts for **Your Cedari API key** in its configuration dialog. The required field is marked sensitive. Enter the key only in that private dialog, never into a conversation.
 
 ## Set up your key
 
-Get a Cedari runtime API key from your Cedari workspace at https://app.cedari.ai. For search and comparisons it needs `catalog:read`; checkout creation needs `checkout:write`. Optional checkout and order follow-up require `checkout:read` and `orders:read`, respectively. A management/CLI session token is not a runtime key. Default CLI development keys with only `catalog:read` cannot create checkout.
+Get your own Cedari runtime API key from your Cedari workspace at https://app.cedari.ai. Search and comparisons need `catalog:read`; checkout creation needs `checkout:write`. Optional checkout and order follow-up require `checkout:read` and `orders:read`, respectively. A management/CLI session token is not a runtime key. Default CLI development keys with only `catalog:read` cannot create checkout.
 
-Keep the key in your secret manager or local shell environment as `CEDARI_API_KEY`. Do not paste it into chat, commit it, or put it in the plugin JSON. For an interactive Bash or Zsh terminal, read it without showing it or saving it in shell history:
+Enter it in the plugin's private configuration dialog when prompted. Claude manages the sensitive value and supplies it directly to Cedari as the MCP authorization header. This plugin does not read credentials from environment variables or files, and contains no executable scripts or hooks. Use a current Claude Code version that supports plugin `userConfig`.
 
-```sh
-printf 'Cedari API key: '
-read -r -s CEDARI_API_KEY
-printf '\n'
-export CEDARI_API_KEY
-```
+### Migrating from version 1.0.0
+
+Version 1.0.1 replaces environment-variable authentication with a required, sensitive plugin configuration field. Existing users must enter their own key in the configuration dialog after updating. Exporting an environment variable is no longer sufficient. If your client does not support this prompt, update Claude Code before using this release.
 
 For development, from this repository root:
 
@@ -34,7 +31,7 @@ For development, from this repository root:
 claude --plugin-dir .
 ```
 
-Or unzip `arviva-space-claude-1.0.0.zip` and run `claude --plugin-dir /absolute/path/to/arviva-space-claude` from your preferred working directory. Keep the plugin directory: Claude loads it on launch. This launch method does not permanently install the plugin or change your existing MCP configuration.
+Or download and unzip the plugin source and run `claude --plugin-dir /absolute/path/to/arviva-space-claude` from your preferred working directory. Keep the plugin directory: Claude loads it on launch. This launch method does not permanently install the plugin or change your existing MCP configuration.
 
 In Claude Code, open `/mcp`, approve the connection if prompted, and confirm the Arviva server connects. Then run:
 
@@ -52,7 +49,7 @@ claude plugin validate .
 
 After connecting, ask for one product search to verify real access; this can consume Cedari search usage. Checkout creation should be tested only for an actual requested cart. The package validator checks the manifest, not live authentication or every MCP configuration field.
 
-- Missing key or HTTP 401: set a valid, unexpired runtime key in the environment that launches Claude, then restart the session. No browser OAuth sign-in is used.
+- Missing key or HTTP 401: update your private plugin configuration with a valid, unexpired runtime key, then reconnect. No browser OAuth sign-in is used.
 - HTTP 403: verify the application and required key scopes in Cedari. Never work around scope restrictions with another credential.
 - Connection missing: verify the directory contains both hidden paths `.claude-plugin/plugin.json` and `.mcp.json`, and inspect `/mcp` errors.
 - A pre-existing connection to the same Cedari endpoint may take precedence. Inspect `/mcp` and use the intended account before shopping; do not overwrite other configurations blindly.
@@ -73,3 +70,7 @@ claude plugin update arviva-space@arviva-space-plugins
 ## Support
 
 Contact support@arviva.space or open an issue in this repository. Never include credentials in issues or debug logs.
+
+## License and privacy
+
+Licensed under the [MIT License](LICENSE). See the [Arviva Space privacy policy](https://www.arviva.space/privacy). Shopping requests and your authorization header are sent to Cedari at `https://app.cedari.ai/mcp`; the key is never included in the repository or shopping instructions.

@@ -4,7 +4,7 @@
       "type": "http",
       "url": "https://app.cedari.ai/mcp",
       "headers": {
-        "Authorization": "Bearer ${CEDARI_API_KEY}"
+        "Authorization": "Bearer ${user_config.api_key}"
       }
     }
   }

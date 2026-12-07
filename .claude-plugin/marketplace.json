@@ -7,7 +7,7 @@
     {
       "name": "arviva-space",
       "source": "./",
-      "description": "Shop home and decor through Cedari. Requires your own Cedari runtime API key in CEDARI_API_KEY; no shared key is provided."
+      "description": "Shop home and decor. Each user must enter their own Cedari runtime API key in private plugin configuration."
     }
   ],
   "metadata": {

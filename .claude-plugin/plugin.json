@@ -1,7 +1,7 @@
 {
   "name": "arviva-space",
-  "version": "1.0.0",
-  "description": "Shop home and decor through Cedari. Requires your own Cedari runtime API key in CEDARI_API_KEY; no shared key is provided.",
+  "version": "1.0.1",
+  "description": "Shop home and decor through Cedari. Requires your own Cedari runtime API key, entered privately in plugin configuration; no shared key is provided.",
   "author": {
     "name": "Arviva Space",
     "email": "support@arviva.space",
@@ -14,5 +14,17 @@
     "shopping",
     "cedari"
   ],
-  "repository": "https://github.com/vickyteke/arviva-space-claude"
+  "repository": "https://github.com/vickyteke/arviva-space-claude",
+  "license": "MIT",
+  "privacyPolicyUrl": "https://www.arviva.space/privacy",
+  "icon": "./.claude-plugin/icon.png",
+  "userConfig": {
+    "api_key": {
+      "type": "string",
+      "title": "Your Cedari API key",
+      "description": "Enter your own Cedari runtime API key from app.cedari.ai. No shared key is included. Search needs catalog:read; checkout creation needs checkout:write. Never enter a management token.",
+      "required": true,
+      "sensitive": true
+    }
+  }
 }
